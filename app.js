@@ -1,8 +1,10 @@
 function cambiarPestaña(idPestaña){
+  // Oculta todas las pestañas
   document.querySelectorAll(".tabContent").forEach(tab=>tab.classList.remove("active"));
+  // Quita el color activo a todos los botones
   document.querySelectorAll(".tabButton").forEach(btn=>btn.classList.remove("active"));
+  // Muestra la pestaña que elegiste
   document.getElementById(idPestaña).classList.add("active");
-  event.target.classList.add("active");
 }
 
 function guardarPersonaje(){
@@ -47,4 +49,46 @@ function calcularPuntosFaltantes(){
     let nombreStat = stat.statName.split(" ")[0];
     let valorActual = miPersonaje.statsActuales[nombreStat];
     let faltan = Math.max(0, stat.valorObjetivoBase - valorActual);
-    texto += `<p>${stat.statName}: Actual: ${valorActual} | Meta: ${stat.valorOb
+    texto += `<p>${stat.statName}: Actual: ${valorActual} | Meta: ${stat.valorObjetivoBase} | Faltan: ${faltan}</p>`;
+  })
+  document.getElementById("resultadoCalculadora").innerHTML = texto;
+}
+
+// Cargar toda la lista de builds, zonas, jefes, armas y armaduras cuando se abre la app
+function cargarListados(){
+  let htmlBuilds = "";
+  buildsRecomendadas.forEach(build=>{
+    htmlBuilds += `<div class="card"><h3>${build.nombreBuild}</h3><p>${build.descripcion}</p></div>`
+  })
+  document.getElementById("listaBuilds").innerHTML = htmlBuilds;
+
+  let htmlZonas = "";
+  zonasJuego.forEach(zona=>{
+    htmlZonas += `<div class="card"><h3>${zona.nombreZona}</h3><p>Nivel recomendado: ${zona.nivelRecomendado}</p><p>${zona.descripcion}</p></div>`
+  })
+  document.getElementById("listaZonas").innerHTML = htmlZonas;
+
+  let htmlJefes = "";
+  listaJefes.forEach(jefe=>{
+    htmlJefes += `<div class="card"><h3>${jefe.nombreJefe}</h3><p>Zona: ${jefe.zonaPrincipal}</p><p>Consejo: ${jefe.consejoEstrategia}</p></div>`
+  })
+  document.getElementById("listaJefes").innerHTML = htmlJefes;
+
+  let htmlArmas = "";
+  catalogoArmas.forEach(arma=>{
+    htmlArmas += `<div class="card"><h3>${arma.nombreArma}</h3><p>Tipo: ${arma.tipoArma}</p><p>${arma.descripcion}</p></div>`
+  })
+  document.getElementById("listaArmas").innerHTML = htmlArmas;
+
+  let htmlArmaduras = "";
+  catalogoArmaduras.forEach(armadura=>{
+    htmlArmaduras += `<div class="card"><h3>${armadura.nombreArmadura}</h3><p>Tipo: ${armadura.tipoArmadura}</p><p>${armadura.descripcion}</p></div>`
+  })
+  document.getElementById("listaArmaduras").innerHTML = htmlArmaduras;
+}
+
+// Al terminar de cargar la página ejecutamos todo
+window.onload = function(){
+  cargarPersonaje();
+  cargarListados();
+}
