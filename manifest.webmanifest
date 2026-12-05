@@ -1,0 +1,16 @@
+{
+  "name": "DF Companion Pro",
+  "short_name": "DF Pro",
+  "description": "Guía completa para jugadores de Dead Frontier, registro de personaje, builds, jefes y zonas",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#ff6600",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2500/2500409.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
