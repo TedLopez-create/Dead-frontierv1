@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial‑scale=1.0">
+<title>DF Companion Pro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box;font-family:Arial, sans-serif;}
+body{background:#111;color:white;padding:10px;}
+.tabs{display:flex;overflow-x:auto;gap:5px;margin-bottom:15px;}
+.tabButton{padding:10px;background:#222;border:none;color:white;border-radius:6px;white-space:nowrap;}
+.tabButton.active{background:#ff6600;}
+.tabContent{display:none;}
+.tabContent.active{display:block;}
+.card{background:#222;padding:12px;border-radius:8px;margin:10px 0;}
+.aviso{background:#990000;padding:10px;border-radius:6px;}
+input{width:100%;padding:8px;margin:6px 0;border-radius:5px;}
+</style>
+</head>
+<body>
+<h1>DF Companion Pro</h1>
+<div class="aviso">
+⚠️ NO OFICIAL - Todos los derechos pertenecen a Creaky Corpse Ltd
+</div>
+<div class="tabs">
+<button class="tabButton active" onclick="cambiarPestaña('personaje')">👤 Mi Personaje</button>
+<button class="tabButton" onclick="cambiarPestaña('builds')">📈 Guía Stats & Builds</button>
+<button class="tabButton" onclick="cambiarPestaña('zonas')">🗺️ Zonas por Nivel</button>
+<button class="tabButton" onclick="cambiarPestaña('jefes')">👹 Lista Jefes</button>
+<button class="tabButton" onclick="cambiarPestaña('armas')">🔫 Catálogo Armas</button>
+<button class="tabButton" onclick="cambiarPestaña('armaduras')">🛡️ Catálogo Armaduras</button>
+<button class="tabButton" onclick="cambiarPestaña('bossmap')">📍 Boss Map</button>
+</div>
+
+<div id="personaje" class="tabContent active">
+<h2>Registro y Calculadora de mi Personaje</h2>
+<input type="text" id="inpUsuario" placeholder="Nombre usuario Dead Frontier">
+<input type="number" id="inpNivel" placeholder="Nivel actual">
+<input type="number" id="inpPuntosLibres" placeholder="Puntos libres">
+<h3>Mis estadísticas actuales</h3>
+<input type="number" id="inpAgilidad" placeholder="Agilidad">
+<input type="number" id="inpCritico" placeholder="Golpe Crítico">
+<input type="number" id="inpFuerza" placeholder="Fuerza">
+<input type="number" id="inpRecarga" placeholder="Recarga">
+<input type="number" id="inpPrecision" placeholder="Precisión">
+<input type="number" id="inpResistencia" placeholder="Resistencia">
+<input type="number" id="inpDestreza" placeholder="Destreza">
+<input type="number" id="inpSupervivencia" placeholder="Supervivencia">
+<button onclick="guardarPersonaje()" style="padding:10px;background:#ff6600;border:none;border-radius:6px;">GUARDAR PERSONAJE</button>
+<div id="resultadoCalculadora" class="card"></div>
+</div>
+
+<div id="builds" class="tabContent">
+<h2>Guía de Estadísticas y Builds Recomendadas</h2>
+<div id="listaBuilds"></div>
+</div>
+
+<div id="zonas" class="tabContent">
+<h2>Zonas ordenadas por nivel recomendado</h2>
+<div id="listaZonas"></div>
+</div>
+
+<div id="jefes" class="tabContent">
+<h2>Guía completa de jefes</h2>
+<div id="listaJefes"></div>
+</div>
+
+<div id="armas" class="tabContent">
+<h2>Catálogo completo de armas</h2>
+<div id="listaArmas"></div>
+</div>
+
+<div id="armaduras" class="tabContent">
+<h2>Catálogo completo de armaduras</h2>
+<div id="listaArmaduras"></div>
+</div>
+
+<div id="bossmap" class="tabContent">
+<h2>Boss Map</h2>
+<div class="aviso">Los reportes de jefes son información comunitaria, revisa DFProfiler para ver la información mas actualizada</div>
+<p>Enlace externo al mapa comunitario: <a href="https://firefighterext.com/flathead-lake/dead-frontier-boss-map" target="_blank" style="color:#ff6600">Abrir Boss Map Comunitario</a></p>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
