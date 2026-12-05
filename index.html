@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 
-<!-- 👇 AQUÍ EMPIEZA EL HEAD -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DF Companion Pro</title>
 
-<!-- ✅ ESTA ES LA LÍNEA QUE TE FALTABA AGREGAR !! -->
 <link rel="manifest" href="manifest.webmanifest">
 
 <style>
@@ -23,22 +21,20 @@ body{background:#111;color:white;padding:10px;}
 input{width:100%;padding:8px;margin:6px 0;border-radius:5px;}
 </style>
 </head>
-<!-- 👆 AQUÍ TERMINA EL HEAD -->
 
-<!-- 👇 AQUÍ EMPIEZA EL BODY, TODO EL CONTENIDO DE LA APP -->
 <body>
 <h1>DF Companion Pro</h1>
 <div class="aviso">
 ⚠️ NO OFICIAL - Todos los derechos pertenecen a Creaky Corpse Ltd
 </div>
 <div class="tabs">
-<button class="tabButton active" onclick="cambiarPestaña('personaje')">👤 Mi Personaje</button>
-<button class="tabButton" onclick="cambiarPestaña('builds')">📈 Guía Stats & Builds</button>
-<button class="tabButton" onclick="cambiarPestaña('zonas')">🗺️ Zonas por Nivel</button>
-<button class="tabButton" onclick="cambiarPestaña('jefes')">👹 Lista Jefes</button>
-<button class="tabButton" onclick="cambiarPestaña('armas')">🔫 Catálogo Armas</button>
-<button class="tabButton" onclick="cambiarPestaña('armaduras')">🛡️ Catálogo Armaduras</button>
-<button class="tabButton" onclick="cambiarPestaña('bossmap')">📍 Boss Map</button>
+<button class="tabButton active" onclick="cambiarPestaña('personaje', this)">👤 Mi Personaje</button>
+<button class="tabButton" onclick="cambiarPestaña('builds', this)">📈 Guía Stats & Builds</button>
+<button class="tabButton" onclick="cambiarPestaña('zonas', this)">🗺️ Zonas por Nivel</button>
+<button class="tabButton" onclick="cambiarPestaña('jefes', this)">👹 Lista Jefes</button>
+<button class="tabButton" onclick="cambiarPestaña('armas', this)">🔫 Catálogo Armas</button>
+<button class="tabButton" onclick="cambiarPestaña('armaduras', this)">🛡️ Catálogo Armaduras</button>
+<button class="tabButton" onclick="cambiarPestaña('bossmap', this)">📍 Boss Map</button>
 </div>
 
 <div id="personaje" class="tabContent active">
